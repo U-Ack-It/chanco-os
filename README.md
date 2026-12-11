@@ -126,4 +126,4 @@ Built by **Olivier Boukli** ([U-Ack-It](https://github.com/U-Ack-It)): backgroun
 
 The same pattern (the AI proposes, plain code decides, everything on the record) now runs **[Obrava](https://github.com/U-Ack-It/obrava)**, a bilingual assistant for small construction companies that I'm building.
 
-MIT license.
+License: all rights reserved (view and evaluation only). See [LICENSE](LICENSE). Versions up to commit 340dee6 were MIT.
