@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Olivier Boukli (U-Ack-It)
+# SPDX-License-Identifier: LicenseRef-UAckIt-All-Rights-Reserved
+# All rights reserved. For reading and evaluation only: see LICENSE.
 """
 chunker.py: one way to cut text into memory pieces (for embeddings / RAG), used by every ingest script.
 

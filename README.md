@@ -1,10 +1,12 @@
-# CHANCO OS — a local-first AI operating system, built so the AI can't hurt its owner
+# IC1 (Intelligent Computer One): a local-first AI operating system, built so the AI can't hurt its owner
 
 ![tests](https://github.com/U-Ack-It/chanco-os/actions/workflows/tests.yml/badge.svg)
 
-CHANCO is my personal AI operating system. It runs entirely on one laptop (i7, 30 GB RAM, Linux) and works through the night: it reads what I feed it, builds a knowledge graph, looks for **hidden connections between distant ideas**, sends an AI investigator to research the most promising ones, grades the evidence, and gives me a one-page report at 7:30 every morning.
+IC1 is my personal AI operating system. It runs entirely on one laptop (i7, 30 GB RAM, Linux) and works through the night: it reads what I feed it, builds a knowledge graph, looks for **hidden connections between distant ideas**, sends an AI investigator to research the most promising ones, grades the evidence, and gives me a one-page report at 7:30 every morning.
 
 This repository is a **case study plus the safety core**: the design, the trade-offs, and three production modules with their tests. The full system stays private because it holds my data, so what's published here is the engineering.
+
+*Formerly CHANCO OS. Same system, same code, new name since December 2026.*
 
 > **Core rule: the AI proposes, plain code decides.**
 > A rule written in a prompt is a wish. A rule written in code is a wall.
@@ -64,7 +66,7 @@ An agent that reads the web at night and can edit code is only useful if a poiso
 | Agent loosens its own rules | `gate.py` and `config.py` can never be patched; the live server and `mechanic.py` itself only accept **human-approved proposals** | `test_gate.py`, `test_mechanic.py` |
 | Overconfident AI evidence | Evidence grades capped in code (one source ≤ B; anonymous or social-only ≤ C; no source = D) | Private test suite |
 
-The private system runs **more than 140 automatic tests** (including a 10-attack security lab in a throwaway home folder) before every commit, through a git pre-commit hook.
+The private system runs **more than 2,300 automatic tests** (including a 10-attack security lab in a throwaway home folder) before every commit, through a git pre-commit hook.
 
 ---
 
@@ -126,4 +128,6 @@ Built by **Olivier Boukli** ([U-Ack-It](https://github.com/U-Ack-It)): backgroun
 
 The same pattern (the AI proposes, plain code decides, everything on the record) now runs **[Obrava](https://github.com/U-Ack-It/obrava)**, a bilingual assistant for small construction companies that I'm building.
 
-License: all rights reserved (view and evaluation only). See [LICENSE](LICENSE). Versions up to commit 340dee6 were MIT.
+## License
+
+**All rights reserved.** You may read this repository and run it to evaluate it. Copying, reuse, resale and AI training need my written permission: contact@u-ack-it.com. See [LICENSE](LICENSE). Versions up to commit 340dee6 were MIT.

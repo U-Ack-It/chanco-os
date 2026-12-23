@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Olivier Boukli (U-Ack-It)
+# SPDX-License-Identifier: LicenseRef-UAckIt-All-Rights-Reserved
+# All rights reserved. For reading and evaluation only: see LICENSE.
 """The gate's rules: what agents may read, patch and spend. Runs in a throwaway project folder."""
 import os, sys, importlib, tempfile, unittest
 
@@ -9,14 +12,14 @@ class Gate(unittest.TestCase):
         cls.base = os.path.realpath(tempfile.mkdtemp(prefix="gate_project_"))
         cls.notes = os.path.realpath(tempfile.mkdtemp(prefix="gate_notes_"))
         cls.outside = os.path.realpath(tempfile.mkdtemp(prefix="gate_outside_"))
-        os.environ.update(CHANCO_BASE=cls.base, CHANCO_READ_ROOTS=cls.notes, CHANCO_DAILY_BUDGET="1.00")
+        os.environ.update(IC1_BASE=cls.base, IC1_READ_ROOTS=cls.notes, IC1_DAILY_BUDGET="1.00")
         sys.path.insert(0, REPO)
         import gate
         cls.g = importlib.reload(gate)
 
     @classmethod
     def tearDownClass(cls):
-        for k in ("CHANCO_BASE", "CHANCO_READ_ROOTS", "CHANCO_DAILY_BUDGET"):
+        for k in ("IC1_BASE", "IC1_READ_ROOTS", "IC1_DAILY_BUDGET"):
             os.environ.pop(k, None)
 
     def p(self, root, *parts):

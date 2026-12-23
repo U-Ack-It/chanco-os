@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Olivier Boukli (U-Ack-It)
+# SPDX-License-Identifier: LicenseRef-UAckIt-All-Rights-Reserved
+# All rights reserved. For reading and evaluation only: see LICENSE.
 """
 mechanic.py: safe self-repair for an AI agent system.
 
@@ -28,12 +31,12 @@ def _run(cmd, repo, timeout=180):
     return subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout)
 
 def _tests_pass(repo):
-    if os.environ.get("CHANCO_MECHANIC_NESTED"):
+    if os.environ.get("IC1_MECHANIC_NESTED"):
         return True, "inside a test run already"          # the outer test suite is the judge; no recursion
     if not os.path.isdir(os.path.join(repo, "tests")):
         return True, "no tests folder"
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=repo,
-                       capture_output=True, text=True, timeout=180, env=dict(os.environ, CHANCO_MECHANIC_NESTED="1"))
+                       capture_output=True, text=True, timeout=180, env=dict(os.environ, IC1_MECHANIC_NESTED="1"))
     tail = (r.stderr or r.stdout).strip().splitlines()[-6:]
     return r.returncode == 0, " | ".join(tail)
 
@@ -61,7 +64,7 @@ def _commit_and_restart(path, repo, actor, restart=True):
         _run(["systemctl", "--user", "restart", svc], repo, timeout=60)
     return committed, svc
 
-def apply(path, old_string, new_string, actor="chanco", repo=REPO, restart=True):
+def apply(path, old_string, new_string, actor="ic1", repo=REPO, restart=True):
     """Returns {"status": "done"|"proposed"|"failed", "message": "..."}"""
     ok, real = gate.can_patch(path) if repo == REPO else (path.endswith(".py"), os.path.realpath(path))
     if not ok:
