@@ -1,11 +1,23 @@
 Copyright (c) 2026 Olivier Boukli (U-Ack-It). All rights reserved.
 
-This repository is published for viewing and evaluation only, for example by prospective employers and clients.
+This repository is published so that you can read it and evaluate it, for example as a client or an
+employer. You may run it on your own computer to check what the README says.
 
-No permission is granted to use, copy, modify, merge, publish, distribute, sublicense or sell any part of this
-software or its documentation, in source or binary form, without prior written permission from the copyright holder.
+Nothing else is allowed without written permission from the copyright holder. In particular you may not:
+  1. use it, or any part of it, in a product, a service or your own work;
+  2. copy, modify, translate, merge, publish, distribute, sublicense or sell it, in source or binary form;
+  3. use it to train, fine-tune, test or build an AI model or a dataset. This is also an express reservation of
+     rights under Article 4(3) of Directive (EU) 2019/790 (text and data mining).
 
-For permission or commercial licensing: contact@u-ack-it.com
+GitHub's own terms let GitHub users view and fork a public repository inside GitHub. They give no other right.
 
-Earlier versions of this repository (up to and including commit 340dee6) were released under
-the MIT license. That license continues to apply to those earlier versions only, not to this or later versions.
+The names U-Ack-It, IC1 (Intelligent Computer One), Obrava and Ghost Protocol, and their logos, are not licensed.
+Third-party components, if any, keep their own licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+Permission and commercial licenses: contact@u-ack-it.com
+
+Earlier versions of this repository, up to and including commit 340dee6, were released under the MIT license. That
+license still applies to those earlier versions, and only to them.

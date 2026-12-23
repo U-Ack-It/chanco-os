@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Olivier Boukli (U-Ack-It)
+# SPDX-License-Identifier: LicenseRef-UAckIt-All-Rights-Reserved
+# All rights reserved. For reading and evaluation only: see LICENSE.
 """
 gate.py: ONE place that decides what AI agents may do. Plain code, never the AI.
 Every agent (chat tools, night workers, the self-repair Mechanic) asks the gate before acting.
@@ -7,24 +10,24 @@ Every agent (chat tools, night workers, the self-repair Mechanic) asks the gate 
     ok, real = gate.can_patch(path)         # code edits: .py inside the project only, never the rule files
     ok, why  = gate.budget_ok(0.10)         # would this spend stay under today's cap?
     gate.spend("claude", model, usage, actor="ghost")   # record real cost from the API's usage field
-    gate.audit("chanco", "read_file", path, allowed=True)
+    gate.audit("ic1", "read_file", path, allowed=True)
     gate.today()                            # {"spent": 0.42, "cap": 2.0, "calls": 9, "by_actor": {...}}
 
 Settings (environment variables or defaults below):
-    CHANCO_BASE           the project folder agents work in (default: the folder that holds gate.py)
-    CHANCO_READ_ROOTS     extra folders agents may READ, separated by ":" (default: none)
-    CHANCO_DAILY_BUDGET   daily cap in USD for all cloud AI calls together (default 2.00)
+    IC1_BASE              the project folder agents work in (default: the folder that holds gate.py)
+    IC1_READ_ROOTS        extra folders agents may READ, separated by ":" (default: none)
+    IC1_DAILY_BUDGET      daily cap in USD for all cloud AI calls together (default 2.00)
 """
 import os, re, json, sqlite3, datetime, threading
 
-BASE = os.path.realpath(os.path.expanduser(os.environ.get("CHANCO_BASE", os.path.dirname(os.path.abspath(__file__)))))
+BASE = os.path.realpath(os.path.expanduser(os.environ.get("IC1_BASE", os.path.dirname(os.path.abspath(__file__)))))
 LEDGER = os.path.join(BASE, "logs", "gate_ledger.sqlite")
 AUDIT = os.path.join(BASE, "logs", "gate_audit.jsonl")
-DAILY_BUDGET = float(os.environ.get("CHANCO_DAILY_BUDGET", "2.00"))
+DAILY_BUDGET = float(os.environ.get("IC1_DAILY_BUDGET", "2.00"))
 
 # ---------- 1. files ----------
 READ_ROOTS = [BASE] + [os.path.realpath(os.path.expanduser(p))
-                       for p in os.environ.get("CHANCO_READ_ROOTS", "").split(":") if p]
+                       for p in os.environ.get("IC1_READ_ROOTS", "").split(":") if p]
 PATCH_ROOTS = [os.path.realpath(BASE)]
 SECRET = re.compile(r"(key|token|secret|passw|cookie|credential|\.env|\.pem|id_rsa|id_ed25519|"
                     r"\.ssh|\.gnupg|keyring|\.db$|\.sqlite)", re.I)

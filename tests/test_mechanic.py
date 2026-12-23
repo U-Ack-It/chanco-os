@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Olivier Boukli (U-Ack-It)
+# SPDX-License-Identifier: LicenseRef-UAckIt-All-Rights-Reserved
+# All rights reserved. For reading and evaluation only: see LICENSE.
 """Mechanic in a throwaway git repo: good repairs are kept and committed, bad ones roll back."""
 import os, sys, subprocess, tempfile, unittest, textwrap
 
@@ -14,9 +17,9 @@ def write(path, text):
 
 class Mechanic(unittest.TestCase):
     def setUp(self):
-        self._nested = os.environ.pop("CHANCO_MECHANIC_NESTED", None)   # these tests need the Mechanic's real test step
-        self.addCleanup(lambda: self._nested and os.environ.__setitem__("CHANCO_MECHANIC_NESTED", self._nested))
-        self.d = tempfile.mkdtemp(prefix="chanco_mech_")
+        self._nested = os.environ.pop("IC1_MECHANIC_NESTED", None)   # these tests need the Mechanic's real test step
+        self.addCleanup(lambda: self._nested and os.environ.__setitem__("IC1_MECHANIC_NESTED", self._nested))
+        self.d = tempfile.mkdtemp(prefix="ic1_mech_")
         os.makedirs(os.path.join(self.d, "tests"))
         write(os.path.join(self.d, "tool.py"), "def double(x):\n    return x * 2\n")
         write(os.path.join(self.d, "server.py"), "PORT = 9999\n")
